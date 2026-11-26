@@ -11,7 +11,7 @@ window.SITE_DATA = {
 
   headline: [
     { label: 'Population', value: '340.1', unit: 'million', note: 'Up 1.0% in a year, the fastest growth since 2001', source: 'U.S. Census Bureau, July 1, 2024' },
-    { label: 'Gross domestic product', value: '$29.2', unit: 'trillion', note: 'Real growth 2.8% in 2024', source: 'U.S. Bureau of Economic Analysis, 2024' },
+    { label: 'Gross domestic product', value: '$29.3', unit: 'trillion', note: 'Real growth 2.8% in 2024', source: 'U.S. Bureau of Economic Analysis, 2024' },
     { label: 'Unemployment rate', value: '4.1', unit: '%', note: '165,000 payroll jobs added in October', source: 'U.S. Bureau of Labor Statistics, October 2026' },
     { label: 'Consumer prices (CPI)', value: '+3.7', unit: '%', note: 'Over the 12 months to September 2026', source: 'U.S. Bureau of Labor Statistics, September 2026' },
     { label: 'Median household income', value: '$83,730', unit: '', note: 'The middle household earned this much in 2024', source: 'U.S. Census Bureau, 2024' },
