@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>States — America by the Numbers</title>
+<meta name="description" content="All 50 states plus the District of Columbia ranked by population, GDP and unemployment, with sourced figures.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <p class="brand">America <span class="accent">by the Numbers</span></p>
+    <p class="tagline">The United States in numbers — every figure with its source and year.</p>
+    <nav class="main-nav" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="economy.html">Economy</a>
+      <a href="people.html">People</a>
+      <a href="work.html">Work</a>
+      <a href="prices.html">Prices</a>
+      <a href="states.html" class="current">States</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>States</h1>
+  <p class="lede">All 50 states plus the District of Columbia. Click any column heading to sort; type in the box to find a state.</p>
+
+  <div class="panel">
+    <h2>The table</h2>
+    <div class="table-tools">
+      <input type="search" id="states-search" placeholder="Search states…" aria-label="Search states">
+      <span class="hint" id="states-count"></span>
+    </div>
+    <div class="table-scroll">
+      <table class="states">
+        <thead>
+          <tr>
+            <th class="num" data-sort="rank" data-label="#">#</th>
+            <th data-sort="name" data-label="State">State</th>
+            <th class="num" data-sort="pop" data-label="Population (2024)">Population (2024)</th>
+            <th class="num" data-sort="gdp" data-label="GDP (2024)">GDP (2024)</th>
+            <th class="num" data-sort="unemp" data-label="Unemployment (Aug 2026)">Unemployment (Aug 2026)</th>
+          </tr>
+        </thead>
+        <tbody id="states-body"></tbody>
+      </table>
+    </div>
+    <p class="source">Population: resident population, July 1, 2024, U.S. Census Bureau (Vintage 2024 estimates). GDP: nominal GDP, 2024, U.S. Bureau of Economic Analysis. Unemployment: seasonally adjusted rate, August 2026, U.S. Bureau of Labor Statistics. The table starts sorted by population, largest first.</p>
+  </div>
+
+  <div class="panel">
+    <h2>The extremes</h2>
+    <table class="facts">
+      <tr><th>Measure</th><th class="num">State</th><th class="num">Figure</th></tr>
+      <tr><td>Largest population</td><td class="num"><b>California</b></td><td class="num">39,431,263</td></tr>
+      <tr><td>Smallest population</td><td class="num"><b>Wyoming</b></td><td class="num">587,618</td></tr>
+      <tr><td>Largest economy</td><td class="num"><b>California</b></td><td class="num">$4.05 trillion</td></tr>
+      <tr><td>Smallest economy</td><td class="num"><b>Vermont</b></td><td class="num">$46 billion</td></tr>
+      <tr><td>Lowest unemployment</td><td class="num"><b>South Dakota</b></td><td class="num">2.0%</td></tr>
+      <tr><td>Highest unemployment</td><td class="num"><b>District of Columbia</b></td><td class="num">5.7%</td></tr>
+    </table>
+    <p class="source">California alone is bigger than most countries: its $4.05 trillion economy would rank among the world's largest if it were a nation, and it holds more people than the 21 smallest states combined.</p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    America by the Numbers — an independent statistics site. Sources: U.S. Census Bureau · U.S. Bureau of Economic Analysis · U.S. Bureau of Labor Statistics · U.S. Department of the Treasury · CDC National Center for Health Statistics. Figures checked 26 November 2026.
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="states.js"></script>
+<script>
+(function () {
+  window.initStatesTable();
+})();
+</script>
+</body>
+</html>

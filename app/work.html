@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — America by the Numbers</title>
+<meta name="description" content="United States jobs, unemployment and pay, with sourced figures.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <p class="brand">America <span class="accent">by the Numbers</span></p>
+    <p class="tagline">The United States in numbers — every figure with its source and year.</p>
+    <nav class="main-nav" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="economy.html">Economy</a>
+      <a href="people.html">People</a>
+      <a href="work.html" class="current">Work</a>
+      <a href="prices.html">Prices</a>
+      <a href="states.html">States</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Work</h1>
+  <p class="lede">Jobs, unemployment and pay — the American labour market in one place.</p>
+
+  <div class="panel">
+    <h2>The jobs report: October 2026</h2>
+    <table class="facts">
+      <tr><th>Measure</th><th class="num">Figure</th><th>Source</th></tr>
+      <tr><td>Unemployment rate</td><td class="num"><b>4.1%</b></td><td>U.S. Bureau of Labor Statistics, Employment Situation, October 2026 (released November 6, 2026)</td></tr>
+      <tr><td>Nonfarm payroll jobs added in October</td><td class="num"><b>+165,000</b></td><td>U.S. Bureau of Labor Statistics, October 2026</td></tr>
+      <tr><td>People unemployed</td><td class="num"><b>7.1 million</b></td><td>U.S. Bureau of Labor Statistics, October 2026</td></tr>
+      <tr><td>Average hourly earnings</td><td class="num"><b>$38.00</b> (+3.1% on a year earlier)</td><td>U.S. Bureau of Labor Statistics, October 2026</td></tr>
+      <tr><td>Employment-population ratio</td><td class="num"><b>59.3%</b></td><td>U.S. Bureau of Labor Statistics, October 2026</td></tr>
+      <tr><td>Where the rate has sat</td><td class="num"><b>4.1% to 4.3%</b> since March 2026</td><td>U.S. Bureau of Labor Statistics, 2026</td></tr>
+    </table>
+    <p class="source">October 2025 jobs data was not collected during the federal shutdown, so year-on-year comparisons for that month are not available. The October 2026 release is the latest verified jobs report.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Where unemployment is lowest — and highest</h2>
+    <div class="chart-box" id="chart-unemp"></div>
+    <p class="chart-cap">Unemployment rate by state, percent, seasonally adjusted, August 2026. The five lowest on the left, the five highest on the right. Source: U.S. Bureau of Labor Statistics.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Reading the numbers</h2>
+    <p>An unemployment rate of 4.1% is low by historical standards — the rate averaged about 5.7% over the last fifty years — but it has crept up from the 3.4% low of early 2023. The gap between states is wide: South Dakota, at 2.0%, has an unemployment rate less than half the national figure, while the District of Columbia, at 5.7%, sits well above it.</p>
+    <p>Pay is rising almost as fast as prices: average hourly earnings were up 3.1% on a year earlier in October 2026, against consumer-price inflation of 3.7% over the twelve months to September 2026 — just behind prices, with the two measures covering different months.</p>
+    <p class="source">State rates are from the Bureau of Labor Statistics Local Area Unemployment Statistics program, August 2026. The full state table is on the <a href="states.html">States</a> page.</p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    America by the Numbers — an independent statistics site. Sources: U.S. Census Bureau · U.S. Bureau of Economic Analysis · U.S. Bureau of Labor Statistics · U.S. Department of the Treasury · CDC National Center for Health Statistics. Figures checked 26 November 2026.
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script>
+(function () {
+  window.renderBarChart('chart-unemp', window.SITE_DATA.unempExtremes, { suffix: '%' });
+})();
+</script>
+</body>
+</html>

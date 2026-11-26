@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>America by the Numbers — United States Statistics</title>
+<meta name="description" content="The United States in numbers: population, economy, jobs, prices and every state, with every figure sourced and dated.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <p class="brand">America <span class="accent">by the Numbers</span></p>
+    <p class="tagline">The United States in numbers — every figure with its source and year.</p>
+    <nav class="main-nav" aria-label="Sections">
+      <a href="index.html" class="current">Home</a>
+      <a href="economy.html">Economy</a>
+      <a href="people.html">People</a>
+      <a href="work.html">Work</a>
+      <a href="prices.html">Prices</a>
+      <a href="states.html">States</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>The United States at a glance</h1>
+  <p class="lede">Six numbers that sum up the country right now — population, output, jobs, prices, incomes and the national debt. Each one is dated and sourced, and the sections below go deeper.</p>
+
+  <div class="cards" id="headline-cards"></div>
+
+  <div class="panel">
+    <h2>Output: nominal GDP, 2019–2025</h2>
+    <div class="chart-box" id="chart-gdp"></div>
+    <p class="chart-cap">Trillion dollars, current prices. Source: U.S. Bureau of Economic Analysis.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Growth: real GDP, year on year</h2>
+    <div class="chart-box" id="chart-growth"></div>
+    <p class="chart-cap">Percent change in real GDP from the previous year. Source: U.S. Bureau of Economic Analysis.</p>
+  </div>
+
+  <h2>Explore the sections</h2>
+  <div class="sections">
+    <a class="section-link" href="economy.html"><h3><span>01 ·</span> Economy</h3><p>GDP, growth, trade and the federal debt — the size of the economy and what the government owes.</p></a>
+    <a class="section-link" href="people.html"><h3><span>02 ·</span> People</h3><p>How many Americans there are, how old they are, how they live, and how long they live.</p></a>
+    <a class="section-link" href="work.html"><h3><span>03 ·</span> Work</h3><p>Jobs, unemployment and pay — the labour market in one place.</p></a>
+    <a class="section-link" href="prices.html"><h3><span>04 ·</span> Prices</h3><p>Inflation, what is getting dearer fastest, and the cost of housing and energy.</p></a>
+    <a class="section-link" href="states.html"><h3><span>05 ·</span> States</h3><p>All 50 states plus the District of Columbia, ranked by population, GDP and unemployment.</p></a>
+    <a class="section-link" href="economy.html"><h3><span>06 ·</span> Trade and debt</h3><p>The $918 billion trade deficit and $40.73 trillion of federal debt, with the sources.</p></a>
+  </div>
+
+  <div class="panel">
+    <h2>About this site</h2>
+    <p>America by the Numbers is an independent statistics site. It collects the headline figures about the United States — from the Census Bureau, the Bureau of Economic Analysis, the Bureau of Labor Statistics and the Treasury — and shows each one next to the source and year it came from, so you can check it yourself. Figures were last checked on <b>26 November 2026</b>.</p>
+    <p class="source">This site is not affiliated with the U.S. government or any of the agencies cited. Figures are shown as published; where a figure is a computed remainder it is labelled as such.</p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    America by the Numbers — an independent statistics site. Sources: U.S. Census Bureau · U.S. Bureau of Economic Analysis · U.S. Bureau of Labor Statistics · U.S. Department of the Treasury · CDC National Center for Health Statistics. Figures checked 26 November 2026.
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script>
+(function () {
+  var cards = document.getElementById('headline-cards');
+  cards.innerHTML = window.SITE_DATA.headline.map(function (c) {
+    return '<div class="card"><div class="label">' + c.label + '</div>' +
+      '<div class="value num">' + c.value + (c.unit ? ' <small>' + c.unit + '</small>' : '') + '</div>' +
+      '<div class="note">' + c.note + '</div>' +
+      '<div class="src">Source: ' + c.source + '</div></div>';
+  }).join('');
+  window.renderLineChart('chart-gdp', window.SITE_DATA.gdpNominal.map(function (p) {
+    return { label: String(p.year), value: p.value };
+  }));
+  window.renderBarChart('chart-growth', window.SITE_DATA.gdpRealGrowth.map(function (p) {
+    return { label: String(p.year), value: p.value };
+  }), { suffix: '%' });
+})();
+</script>
+</body>
+</html>

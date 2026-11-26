@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prices — America by the Numbers</title>
+<meta name="description" content="United States inflation, housing and energy prices, with sourced figures.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <p class="brand">America <span class="accent">by the Numbers</span></p>
+    <p class="tagline">The United States in numbers — every figure with its source and year.</p>
+    <nav class="main-nav" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="economy.html">Economy</a>
+      <a href="people.html">People</a>
+      <a href="work.html">Work</a>
+      <a href="prices.html" class="current">Prices</a>
+      <a href="states.html">States</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Prices</h1>
+  <p class="lede">Inflation, what is getting dearer fastest, and the cost of housing and energy.</p>
+
+  <div class="panel">
+    <h2>Inflation: the consumer price index</h2>
+    <table class="facts">
+      <tr><th>Measure</th><th class="num">Figure</th><th>Source</th></tr>
+      <tr><td>CPI, 12 months to September 2026</td><td class="num"><b>+3.7%</b></td><td>U.S. Bureau of Labor Statistics, September 2026</td></tr>
+      <tr><td>Core CPI (ex food and energy), 12 months to September 2026</td><td class="num"><b>+2.6%</b></td><td>U.S. Bureau of Labor Statistics, September 2026</td></tr>
+      <tr><td>CPI, October 2026 (on the month)</td><td class="num"><b>+0.4%</b> (index 337.511)</td><td>U.S. Bureau of Labor Statistics, October 2026</td></tr>
+      <tr><td>Energy, 12 months to September 2026</td><td class="num"><b>+20.4%</b></td><td>U.S. Bureau of Labor Statistics, September 2026</td></tr>
+      <tr><td>Gasoline, 12 months to September 2026</td><td class="num"><b>+34.2%</b></td><td>U.S. Bureau of Labor Statistics, September 2026</td></tr>
+      <tr><td>Shelter, 12 months to September 2026</td><td class="num"><b>+3.2%</b></td><td>U.S. Bureau of Labor Statistics, September 2026</td></tr>
+      <tr><td>Food, 12 months to September 2026</td><td class="num"><b>+2.5%</b></td><td>U.S. Bureau of Labor Statistics, September 2026</td></tr>
+    </table>
+    <p class="source">There is no 12-month CPI rate for October 2026: October 2025 data was not collected during the federal shutdown, so the year-on-year comparison cannot be made. The September 2026 12-month rate is the latest available.</p>
+  </div>
+
+  <div class="panel">
+    <h2>What is getting dearer fastest</h2>
+    <div class="chart-box" id="chart-cpi"></div>
+    <p class="chart-cap">Percent change over the 12 months to September 2026. Energy — petrol above all — is driving the headline rate; underlying (core) inflation is lower. Source: U.S. Bureau of Labor Statistics.</p>
+  </div>
+
+  <div class="panel">
+    <h2>The other inflation measure: personal consumption</h2>
+    <table class="facts">
+      <tr><th>Measure</th><th class="num">Figure</th><th>Source</th></tr>
+      <tr><td>PCE price index, 12 months to October 2026</td><td class="num"><b>+3.8%</b></td><td>U.S. Bureau of Economic Analysis, October 2026</td></tr>
+      <tr><td>Core PCE, 12 months to October 2026</td><td class="num"><b>+3.3%</b></td><td>U.S. Bureau of Economic Analysis, October 2026</td></tr>
+      <tr><td>Both measures, October 2026 (on the month)</td><td class="num"><b>+0.3%</b></td><td>U.S. Bureau of Economic Analysis, October 2026</td></tr>
+    </table>
+    <p class="source">The Federal Reserve watches the PCE index, not the CPI. Core PCE, at 3.3%, is above the 3.2% expected and near a three-year high — one reason the Fed is talking about raising rates rather than cutting them.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Housing and energy</h2>
+    <p>Shelter — rent and the cost of owning a home — rose 3.2% over the twelve months to September 2026. It is the largest single part of the consumer price basket, so even a modest rise there moves the headline rate.</p>
+    <p>Energy is the volatile part: up 20.4% over the same twelve months, with petrol up 34.2%. When energy jumps, the headline CPI jumps with it; strip energy (and food) out and the underlying rate is 2.6%.</p>
+    <p class="source">All figures on this page are from the U.S. Bureau of Labor Statistics (CPI) and the U.S. Bureau of Economic Analysis (PCE), as dated in each table.</p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    America by the Numbers — an independent statistics site. Sources: U.S. Census Bureau · U.S. Bureau of Economic Analysis · U.S. Bureau of Labor Statistics · U.S. Department of the Treasury · CDC National Center for Health Statistics. Figures checked 26 November 2026.
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script>
+(function () {
+  window.renderBarChart('chart-cpi', window.SITE_DATA.cpiComponents, { suffix: '%' });
+})();
+</script>
+</body>
+</html>
